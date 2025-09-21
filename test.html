@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة - Style Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#242659',
+                        accent: '#e69638',
+                        background: '#e4e2e2',
+                        violet: {
+                            light: '#4c4a8f',
+                            dark: '#1a1a3a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #242659 0%, #4c4a8f 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(36, 38, 89, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-primary shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <!-- Logo Placeholder -->
+                    <div class="w-12 h-100 bg-accent rounded-lg flex items-center justify-center">
+                        <img src="download (2).png"></span>
+                    </div>
+                    <h1 class="text-white text-2xl font-bold">أناقة</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showSection('wardrobe')" class="text-white hover:text-accent transition-colors">My Wardrobe</button>
+                    <button onclick="showSection('ai-scan')" class="text-white hover:text-accent transition-colors">AI Scan</button>
+                    <button onclick="showSection('outfits')" class="text-white hover:text-accent transition-colors">My Outfits</button>
+                    <button onclick="showSection('explore')" class="text-white hover:text-accent transition-colors">Explore</button>
+                    <button onclick="showSection('shop')" class="text-white hover:text-accent transition-colors">Shop</button>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-violet-light">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showSection('wardrobe')" class="block text-white hover:text-accent px-3 py-2">My Wardrobe</button>
+                <button onclick="showSection('ai-scan')" class="block text-white hover:text-accent px-3 py-2">AI Scan</button>
+                <button onclick="showSection('outfits')" class="block text-white hover:text-accent px-3 py-2">My Outfits</button>
+                <button onclick="showSection('explore')" class="block text-white hover:text-accent px-3 py-2">Explore</button>
+                <button onclick="showSection('shop')" class="block text-white hover:text-accent px-3 py-2">Shop</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Section -->
+        <section id="welcome" class="text-center mb-12">
+            <div class="gradient-bg rounded-2xl p-8 text-white">
+                <h2 class="text-4xl font-bold mb-4">Welcome to أناقة</h2>
+                <p class="text-xl mb-6">Create stunning outfits with AI-powered style recommendations</p>
+                <button onclick="showSection('ai-scan')" class="bg-accent hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    Start Creating Outfits
+                </button>
+            </div>
+        </section>
+
+        <!-- AI Wardrobe Scan Section -->
+        <section id="ai-scan" class="hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-primary mb-6">AI Wardrobe Scanner</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="border-2 border-dashed border-accent rounded-lg p-8 text-center">
+                            <svg class="w-16 h-16 text-accent mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <p class="text-lg text-gray-600 mb-4">Take a photo of your wardrobe</p>
+                            <input type="file" id="wardrobe-upload" accept="image/*" class="hidden" onchange="handleWardrobeUpload(event)">
+                            <button onclick="document.getElementById('wardrobe-upload').click()" class="bg-primary hover:bg-violet-light text-white px-6 py-3 rounded-lg">
+                                Upload Photo
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-primary mb-4">How it works:</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-white font-bold">1</div>
+                                <p class="text-gray-700">Take a clear photo of your wardrobe or clothing items</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-white font-bold">2</div>
+                                <p class="text-gray-700">Our AI identifies and catalogs each piece of clothing</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-white font-bold">3</div>
+                                <p class="text-gray-700">Get personalized outfit suggestions instantly</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="scan-results" class="hidden mt-8">
+                    <h3 class="text-2xl font-semibold text-primary mb-4">Detected Items</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="detected-items">
+                        <!-- AI detected items will appear here -->
+                    </div>
+                    <button onclick="generateOutfits()" class="mt-6 bg-accent hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold">
+                        Generate Outfits
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Wardrobe Section -->
+        <section id="wardrobe" class="hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-primary">My Wardrobe</h2>
+                    <button onclick="addClothingItem()" class="bg-accent hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold">
+                        Add Item
+                    </button>
+                </div>
+                
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="filterWardrobe('all')" class="filter-btn active bg-primary text-white px-4 py-2 rounded-lg">All</button>
+                    <button onclick="filterWardrobe('shirts')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Shirts</button>
+                    <button onclick="filterWardrobe('pants')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Pants</button>
+                    <button onclick="filterWardrobe('jackets')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Jackets</button>
+                    <button onclick="filterWardrobe('shoes')" class="filter-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Shoes</button>
+                </div>
+
+                <!-- Wardrobe Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4" id="wardrobe-grid">
+                    <!-- Sample clothing items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- My Outfits Section -->
+        <section id="outfits" class="hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-primary">My Outfits</h2>
+                    <button onclick="createNewOutfit()" class="bg-accent hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold">
+                        Create New Outfit
+                    </button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="outfits-grid">
+                    <!-- User's saved outfits will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Outfits Section -->
+        <section id="explore" class="hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-primary mb-6">Explore Outfits</h2>
+                
+                <!-- Style Categories -->
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button onclick="filterExplore('trending')" class="explore-filter active bg-primary text-white px-4 py-2 rounded-lg">Trending</button>
+                    <button onclick="filterExplore('casual')" class="explore-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Casual</button>
+                    <button onclick="filterExplore('formal')" class="explore-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Formal</button>
+                    <button onclick="filterExplore('street')" class="explore-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Street Style</button>
+                    <button onclick="filterExplore('business')" class="explore-filter bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300">Business</button>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="explore-grid">
+                    <!-- Trending outfits will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Recommendations Section -->
+        <section id="shop" class="hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-primary mb-6">Shop Recommendations</h2>
+                <p class="text-gray-600 mb-8">Complete your outfits with these curated pieces from top brands</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="shop-grid">
+                    <!-- Shopping recommendations will appear here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Outfit Creation Modal -->
+    <div id="outfit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-primary">Create New Outfit</h3>
+                <button onclick="closeOutfitModal()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Select Items</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Top</label>
+                            <select id="outfit-top" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                <option value="">Select a top</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Bottom</label>
+                            <select id="outfit-bottom" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                <option value="">Select a bottom</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Shoes</label>
+                            <select id="outfit-shoes" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                <option value="">Select shoes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Jacket (Optional)</label>
+                            <select id="outfit-jacket" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+                                <option value="">Select a jacket</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Outfit Preview</h4>
+                    <div id="outfit-preview" class="bg-gray-50 rounded-lg p-6 min-h-[300px] flex items-center justify-center">
+                        <p class="text-gray-500">Select items to see preview</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex justify-end space-x-4">
+                <button onclick="closeOutfitModal()" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                    Cancel
+                </button>
+                <button onclick="saveOutfit()" class="px-6 py-2 bg-accent text-white rounded-lg hover:bg-orange-600">
+                    Save Outfit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const sampleClothes = [
+            { id: 1, name: 'White Dress Shirt', category: 'shirts', color: 'white', brand: 'Calvin Klein', image: '👔' },
+            { id: 2, name: 'Navy Blazer', category: 'jackets', color: 'navy', brand: 'Hugo Boss', image: '🧥' },
+            { id: 3, name: 'Dark Jeans', category: 'pants', color: 'blue', brand: 'Levi\'s', image: '👖' },
+            { id: 4, name: 'Black Dress Shoes', category: 'shoes', color: 'black', brand: 'Cole Haan', image: '👞' },
+            { id: 5, name: 'Gray T-Shirt', category: 'shirts', color: 'gray', brand: 'Uniqlo', image: '👕' },
+            { id: 6, name: 'Khaki Chinos', category: 'pants', color: 'khaki', brand: 'Banana Republic', image: '👖' },
+            { id: 7, name: 'White Sneakers', category: 'shoes', color: 'white', brand: 'Adidas', image: '👟' },
+            { id: 8, name: 'Leather Jacket', category: 'jackets', color: 'black', brand: 'Zara', image: '🧥' }
+        ];
+
+        const sampleOutfits = [
+            { id: 1, name: 'Business Casual', items: [1, 6, 4], style: 'business', likes: 24 },
+            { id: 2, name: 'Weekend Casual', items: [5, 3, 7], style: 'casual', likes: 18 },
+            { id: 3, name: 'Night Out', items: [1, 3, 4, 8], style: 'formal', likes: 32 }
+        ];
+
+        const exploreOutfits = [
+            { id: 1, name: 'Modern Professional', style: 'business', likes: 156, image: '🤵' },
+            { id: 2, name: 'Street Style Cool', style: 'street', likes: 203, image: '🕺' },
+            { id: 3, name: 'Casual Friday', style: 'casual', likes: 89, image: '👨‍💼' },
+            { id: 4, name: 'Evening Elegance', style: 'formal', likes: 267, image: '🤵‍♂️' },
+            { id: 5, name: 'Urban Explorer', style: 'street', likes: 134, image: '🚶‍♂️' },
+            { id: 6, name: 'Smart Casual', style: 'casual', likes: 98, image: '👔' }
+        ];
+
+        const shopRecommendations = [
+            { id: 1, name: 'Premium Cotton Shirt', brand: 'Brooks Brothers', price: '$89', image: '👔' },
+            { id: 2, name: 'Slim Fit Chinos', brand: 'J.Crew', price: '$65', image: '👖' },
+            { id: 3, name: 'Leather Loafers', brand: 'Cole Haan', price: '$180', image: '👞' },
+            { id: 4, name: 'Wool Blazer', brand: 'Suit Supply', price: '$299', image: '🧥' }
+        ];
+
+        let userWardrobe = [...sampleClothes];
+        let userOutfits = [...sampleOutfits];
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = ['welcome', 'wardrobe', 'ai-scan', 'outfits', 'explore', 'shop'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Load section content
+            switch(sectionName) {
+                case 'wardrobe':
+                    loadWardrobe();
+                    break;
+                case 'outfits':
+                    loadOutfits();
+                    break;
+                case 'explore':
+                    loadExploreOutfits();
+                    break;
+                case 'shop':
+                    loadShopRecommendations();
+                    break;
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Wardrobe functions
+        function loadWardrobe() {
+            const grid = document.getElementById('wardrobe-grid');
+            grid.innerHTML = userWardrobe.map(item => `
+                <div class="clothing-item bg-white border border-gray-200 rounded-lg p-4 card-hover cursor-pointer" data-category="${item.category}" onclick="selectClothingItem(${item.id})">
+                    <div class="text-4xl mb-2 text-center">${item.image}</div>
+                    <h4 class="font-semibold text-sm text-primary">${item.name}</h4>
+                    <p class="text-xs text-gray-600">${item.brand}</p>
+                    <p class="text-xs text-gray-500">${item.color}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterWardrobe(category) {
+            const items = document.querySelectorAll('.clothing-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.add('active', 'bg-primary', 'text-white');
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function addClothingItem() {
+            const name = prompt('Enter item name:');
+            if (name) {
+                const newItem = {
+                    id: userWardrobe.length + 1,
+                    name: name,
+                    category: 'shirts', // Default category
+                    color: 'blue',
+                    brand: 'Custom',
+                    image: '👕'
+                };
+                userWardrobe.push(newItem);
+                loadWardrobe();
+            }
+        }
+
+        function selectClothingItem(itemId) {
+            const item = userWardrobe.find(i => i.id === itemId);
+            alert(`Selected: ${item.name}\nBrand: ${item.brand}\nColor: ${item.color}`);
+        }
+
+        // AI Scan functions
+        function handleWardrobeUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Simulate AI processing
+                setTimeout(() => {
+                    document.getElementById('scan-results').classList.remove('hidden');
+                    const detectedItems = document.getElementById('detected-items');
+                    detectedItems.innerHTML = `
+                        <div class="bg-white border border-green-200 rounded-lg p-4">
+                            <div class="text-3xl mb-2 text-center">👔</div>
+                            <p class="text-sm font-semibold">Blue Shirt</p>
+                            <p class="text-xs text-gray-600">Detected</p>
+                        </div>
+                        <div class="bg-white border border-green-200 rounded-lg p-4">
+                            <div class="text-3xl mb-2 text-center">👖</div>
+                            <p class="text-sm font-semibold">Black Pants</p>
+                            <p class="text-xs text-gray-600">Detected</p>
+                        </div>
+                        <div class="bg-white border border-green-200 rounded-lg p-4">
+                            <div class="text-3xl mb-2 text-center">👞</div>
+                            <p class="text-sm font-semibold">Brown Shoes</p>
+                            <p class="text-xs text-gray-600">Detected</p>
+                        </div>
+                        <div class="bg-white border border-green-200 rounded-lg p-4">
+                            <div class="text-3xl mb-2 text-center">🧥</div>
+                            <p class="text-sm font-semibold">Gray Jacket</p>
+                            <p class="text-xs text-gray-600">Detected</p>
+                        </div>
+                    `;
+                }, 2000);
+            }
+        }
+
+        function generateOutfits() {
+            alert('AI is generating 3 new outfit combinations based on your detected items! Check the "My Outfits" section to see them.');
+            showSection('outfits');
+        }
+
+        // Outfits functions
+        function loadOutfits() {
+            const grid = document.getElementById('outfits-grid');
+            grid.innerHTML = userOutfits.map(outfit => {
+                const items = outfit.items.map(itemId => {
+                    const item = userWardrobe.find(i => i.id === itemId);
+                    return item ? item.image : '👕';
+                }).join(' ');
+                
+                return `
+                    <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                        <div class="text-center mb-4">
+                            <div class="text-2xl mb-2">${items}</div>
+                            <h3 class="font-semibold text-primary">${outfit.name}</h3>
+                            <p class="text-sm text-gray-600">${outfit.style} style</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">❤️ ${outfit.likes}</span>
+                            <button onclick="editOutfit(${outfit.id})" class="text-accent hover:text-orange-600 text-sm">Edit</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function createNewOutfit() {
+            // Populate selects with wardrobe items
+            const topSelect = document.getElementById('outfit-top');
+            const bottomSelect = document.getElementById('outfit-bottom');
+            const shoesSelect = document.getElementById('outfit-shoes');
+            const jacketSelect = document.getElementById('outfit-jacket');
+            
+            const shirts = userWardrobe.filter(item => item.category === 'shirts');
+            const pants = userWardrobe.filter(item => item.category === 'pants');
+            const shoes = userWardrobe.filter(item => item.category === 'shoes');
+            const jackets = userWardrobe.filter(item => item.category === 'jackets');
+            
+            topSelect.innerHTML = '<option value="">Select a top</option>' + 
+                shirts.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
+            bottomSelect.innerHTML = '<option value="">Select a bottom</option>' + 
+                pants.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
+            shoesSelect.innerHTML = '<option value="">Select shoes</option>' + 
+                shoes.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
+            jacketSelect.innerHTML = '<option value="">Select a jacket</option>' + 
+                jackets.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
+            
+            document.getElementById('outfit-modal').classList.remove('hidden');
+        }
+
+        function closeOutfitModal() {
+            document.getElementById('outfit-modal').classList.add('hidden');
+        }
+
+        function saveOutfit() {
+            const name = prompt('Enter outfit name:');
+            if (name) {
+                const newOutfit = {
+                    id: userOutfits.length + 1,
+                    name: name,
+                    items: [1, 3, 4], // Sample items
+                    style: 'custom',
+                    likes: 0
+                };
+                userOutfits.push(newOutfit);
+                closeOutfitModal();
+                loadOutfits();
+            }
+        }
+
+        function editOutfit(outfitId) {
+            alert(`Editing outfit ${outfitId}. This would open the outfit editor.`);
+        }
+
+        // Explore functions
+        function loadExploreOutfits() {
+            const grid = document.getElementById('explore-grid');
+            grid.innerHTML = exploreOutfits.map(outfit => `
+                <div class="bg-gray-50 rounded-lg p-6 card-hover cursor-pointer" onclick="viewOutfitDetails(${outfit.id})">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">${outfit.image}</div>
+                        <h3 class="font-semibold text-primary">${outfit.name}</h3>
+                        <p class="text-sm text-gray-600">${outfit.style} style</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">❤️ ${outfit.likes}</span>
+                        <button onclick="event.stopPropagation(); saveToMyOutfits(${outfit.id})" class="text-accent hover:text-orange-600 text-sm">Save</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterExplore(style) {
+            const buttons = document.querySelectorAll('.explore-filter');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.add('active', 'bg-primary', 'text-white');
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            
+            // Filter would happen here based on style
+            loadExploreOutfits();
+        }
+
+        function viewOutfitDetails(outfitId) {
+            const outfit = exploreOutfits.find(o => o.id === outfitId);
+            alert(`Viewing details for: ${outfit.name}\nStyle: ${outfit.style}\nLikes: ${outfit.likes}`);
+        }
+
+        function saveToMyOutfits(outfitId) {
+            alert('Outfit saved to your collection!');
+        }
+
+        // Shop functions
+        function loadShopRecommendations() {
+            const grid = document.getElementById('shop-grid');
+            grid.innerHTML = shopRecommendations.map(item => `
+                <div class="bg-white border border-gray-200 rounded-lg p-4 card-hover">
+                    <div class="text-4xl mb-3 text-center">${item.image}</div>
+                    <h4 class="font-semibold text-primary mb-1">${item.name}</h4>
+                    <p class="text-sm text-gray-600 mb-2">${item.brand}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-accent">${item.price}</span>
+                        <button onclick="viewProduct(${item.id})" class="bg-primary hover:bg-violet-light text-white px-3 py-1 rounded text-sm">
+                            View
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewProduct(productId) {
+            const product = shopRecommendations.find(p => p.id === productId);
+            alert(`Viewing: ${product.name}\nBrand: ${product.brand}\nPrice: ${product.price}\n\nThis would open the product page or redirect to the brand's website.`);
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show welcome section by default
+            showSection('welcome');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9821acab249423e5',t:'MTc1ODM3NDk5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
